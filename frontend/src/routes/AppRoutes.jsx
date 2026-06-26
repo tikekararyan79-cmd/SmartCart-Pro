@@ -22,15 +22,31 @@ import AccountLayout from "../pages/Account/AccountLayout.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
 import GuestRoute from "./GuestRoute.jsx";
 import NotFound from "../pages/NotFound/NotFound.jsx";
+import HelpCenter from "../pages/Help/HelpCenter.jsx";
+import HelpTopic from "../pages/Help/HelpTopic.jsx";
+import Contact from "../pages/Contact/Contact.jsx";
+import FAQ from "../pages/FAQ/FAQ.jsx";
+import About from "../pages/About/About.jsx";
+import PolicyPage from "../pages/Policies/PolicyPage.jsx";
+import ScrollToTop from "../components/common/ScrollToTop/ScrollToTop.jsx";
 
 function AppRoutes() {
   return (
-    <Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/products" element={<Products />} />
       <Route path="/products/:slug" element={<ProductDetail />} />
       <Route path="/categories/:slug" element={<Category />} />
       <Route path="/search" element={<Search />} />
+
+      <Route path="/help" element={<HelpCenter />} />
+      <Route path="/help/:topic" element={<HelpTopic />} />
+      <Route path="/contact" element={<Contact />} />
+      <Route path="/faq" element={<FAQ />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/policies/:slug" element={<PolicyPage />} />
 
       <Route element={<GuestRoute />}>
         <Route path="/login" element={<Login />} />
@@ -58,6 +74,7 @@ function AppRoutes() {
 
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 }
 

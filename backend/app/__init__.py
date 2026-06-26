@@ -67,6 +67,7 @@ def create_app(config_name="development"):
     from app.routes.review_routes import review_bp
     from app.routes.user_routes import user_bp
     from app.routes.search_routes import search_bp
+    from app.routes.contact_routes import contact_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/v1/auth")
     app.register_blueprint(product_bp, url_prefix="/api/v1/products")
@@ -79,6 +80,7 @@ def create_app(config_name="development"):
     app.register_blueprint(review_bp, url_prefix="/api/v1/reviews")
     app.register_blueprint(user_bp, url_prefix="/api/v1/users")
     app.register_blueprint(search_bp, url_prefix="/api/v1/search")
+    app.register_blueprint(contact_bp, url_prefix="/api/v1/contact")
 
     @app.route("/api/v1/health")
     def health_check():

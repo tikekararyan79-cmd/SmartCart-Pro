@@ -36,10 +36,21 @@ function Footer() {
         <div className={styles.column}>
           <h4 className={styles.heading}>Support</h4>
           <ul className={styles.links}>
-            <li><a href="#help">Help Center</a></li>
-            <li><a href="#returns">Returns Policy</a></li>
-            <li><a href="#shipping">Shipping Info</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><Link to="/help">Help Center</Link></li>
+            <li><Link to="/faq">FAQ</Link></li>
+            <li><Link to="/contact">Contact Us</Link></li>
+            <li><Link to="/about">About Us</Link></li>
+          </ul>
+        </div>
+
+        <div className={styles.column}>
+          <h4 className={styles.heading}>Policies</h4>
+          <ul className={styles.links}>
+            <li><Link to="/policies/shipping">Shipping Policy</Link></li>
+            <li><Link to="/policies/returns">Return &amp; Refund</Link></li>
+            <li><Link to="/policies/privacy">Privacy Policy</Link></li>
+            <li><Link to="/policies/terms">Terms &amp; Conditions</Link></li>
+            <li><Link to="/policies/cancellation">Cancellation Policy</Link></li>
           </ul>
         </div>
       </div>
