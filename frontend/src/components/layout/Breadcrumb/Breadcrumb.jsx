@@ -1,9 +1,7 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import styles from "./Breadcrumb.module.css";
 
 function Breadcrumb({ items = [] }) {
-  const location = useLocation();
-
   if (items.length === 0) return null;
 
   return (

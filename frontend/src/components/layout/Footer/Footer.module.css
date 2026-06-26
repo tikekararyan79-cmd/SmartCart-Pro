@@ -8,7 +8,7 @@
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
   gap: var(--space-8);
-  padding: var(--space-12) var(--space-4);
+  padding: var(--space-12) 0;
 }
 
 .title {

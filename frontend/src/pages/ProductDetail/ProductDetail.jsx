@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import productApi from "../../api/productApi.js";
 import Breadcrumb from "../../components/layout/Breadcrumb/Breadcrumb.jsx";
 import ProductGallery from "../../components/product/ProductGallery/ProductGallery.jsx";
@@ -16,30 +16,59 @@ import styles from "./ProductDetail.module.css";
 
 function ProductDetail() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [product, setProduct] = useState(null);
   const [recommended, setRecommended] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
-    setError(false);
-    productApi
-      .getBySlug(slug)
-      .then((res) => {
+    let cancelled = false;
+
+    const loadProduct = async () => {
+      setLoading(true);
+      setError(false);
+      setProduct(null);
+      setRecommended([]);
+
+      try {
+        const res = await productApi.getBySlug(slug);
+        if (cancelled) return;
         setProduct(res.data.data);
-        return productApi.getRecommended(slug);
-      })
-      .then((res) => setRecommended(res?.data?.data || []))
-      .catch(() => setError(true))
-      .finally(() => setLoading(false));
+
+        try {
+          const recRes = await productApi.getRecommended(slug);
+          if (!cancelled) {
+            setRecommended(recRes.data.data || []);
+          }
+        } catch {
+          if (!cancelled) setRecommended([]);
+        }
+      } catch {
+        if (!cancelled) setError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    loadProduct();
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   if (loading) return <Loader fullPage message="Loading product..." />;
+
   if (error || !product) {
     return (
       <div className="container page-content">
-        <EmptyState icon="📦" title="Product not found" actionLabel="Browse Products" onAction={() => (window.location.href = "/products")} />
+        <EmptyState
+          icon="📦"
+          title="Product not found"
+          description="This product may have been removed or the link is incorrect."
+          actionLabel="Browse Products"
+          onAction={() => navigate("/products")}
+        />
       </div>
     );
   }
@@ -51,7 +80,10 @@ function ProductDetail() {
       <Breadcrumb
         items={[
           { label: "Products", path: "/products" },
-          { label: product.category?.name || "Category", path: `/categories/${product.category?.slug}` },
+          {
+            label: product.category?.name || "Category",
+            path: product.category?.slug ? `/categories/${product.category.slug}` : undefined,
+          },
           { label: product.name },
         ]}
       />

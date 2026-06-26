@@ -11,7 +11,7 @@ const navItems = [
 
 function AccountLayout() {
   return (
-    <div className={`container ${styles.layout}`}>
+    <div className={`container page-content ${styles.layout}`}>
       <aside className={styles.sidebar}>
         <h1 className={styles.pageTitle}>My Account</h1>
         <nav className={styles.nav}>

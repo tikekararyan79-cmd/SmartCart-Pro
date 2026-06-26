@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import HeroCarousel from "../../components/home/HeroCarousel/HeroCarousel.jsx";
 import CategoryNav from "../../components/home/CategoryNav/CategoryNav.jsx";
 import ProductSection from "../../components/home/ProductSection/ProductSection.jsx";
@@ -9,6 +9,7 @@ import styles from "./Home.module.css";
 
 function Home() {
   const { showToast } = useToast();
+  const errorShown = useRef(false);
   const [sections, setSections] = useState({
     deals: { data: [], loading: true },
     featured: { data: [], loading: true },
@@ -19,6 +20,8 @@ function Home() {
   });
 
   useEffect(() => {
+    errorShown.current = false;
+
     const fetchSection = async (key, fetcher) => {
       try {
         const res = await fetcher();
@@ -28,6 +31,10 @@ function Home() {
         }));
       } catch {
         setSections((prev) => ({ ...prev, [key]: { data: [], loading: false } }));
+        if (!errorShown.current) {
+          errorShown.current = true;
+          showToast("Unable to load some products. Please refresh the page.", "error");
+        }
       }
     };
 
@@ -37,7 +44,7 @@ function Home() {
     fetchSection("newArrivals", () => productApi.getNewArrivals());
     fetchSection("bestSellers", () => productApi.getBestSellers());
     fetchSection("recommended", () => productApi.getRecommended());
-  }, []);
+  }, [showToast]);
 
   const handleWishlist = () => {
     showToast("Wishlist feature coming in Phase 5!", "info");
@@ -56,6 +63,7 @@ function Home() {
           products={sections.deals.data}
           loading={sections.deals.loading}
           viewAllLink="/search?sort=discount"
+          emptyDescription="No deals available right now."
           onWishlist={handleWishlist}
         />
         <ProductSection
@@ -63,6 +71,7 @@ function Home() {
           products={sections.featured.data}
           loading={sections.featured.loading}
           viewAllLink="/products?sort=rating"
+          emptyDescription="Featured products will appear here soon."
           onWishlist={handleWishlist}
         />
         <ProductSection
@@ -70,6 +79,7 @@ function Home() {
           products={sections.trending.data}
           loading={sections.trending.loading}
           viewAllLink="/products?sort=rating"
+          emptyDescription="Trending products will appear here soon."
           onWishlist={handleWishlist}
         />
         <ProductSection
@@ -77,6 +87,7 @@ function Home() {
           products={sections.newArrivals.data}
           loading={sections.newArrivals.loading}
           viewAllLink="/products?sort=newest"
+          emptyDescription="New arrivals will appear here soon."
           onWishlist={handleWishlist}
         />
         <ProductSection
@@ -84,6 +95,7 @@ function Home() {
           products={sections.bestSellers.data}
           loading={sections.bestSellers.loading}
           viewAllLink="/products?sort=rating"
+          emptyDescription="Best sellers will appear here soon."
           onWishlist={handleWishlist}
         />
         <ProductSection
@@ -91,6 +103,7 @@ function Home() {
           products={sections.recommended.data}
           loading={sections.recommended.loading}
           viewAllLink="/products"
+          emptyDescription="Recommendations will appear based on your browsing."
           onWishlist={handleWishlist}
         />
 

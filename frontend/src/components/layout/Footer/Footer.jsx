@@ -19,7 +19,7 @@ function Footer() {
           <ul className={styles.links}>
             <li><Link to="/products">All Products</Link></li>
             <li><Link to="/search">Search</Link></li>
-            <li><Link to="/products?filter=deals">Today&apos;s Deals</Link></li>
+            <li><Link to="/search?sort=discount">Today&apos;s Deals</Link></li>
           </ul>
         </div>
 

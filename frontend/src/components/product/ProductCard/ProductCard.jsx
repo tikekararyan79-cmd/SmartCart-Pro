@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { formatCurrency } from "../../../utils/formatCurrency.js";
 import { calculateDiscount } from "../../../services/priceCalculator.js";
+import ProductImage from "../../common/ProductImage/ProductImage.jsx";
 import RatingStars from "../RatingStars/RatingStars.jsx";
 import StockBadge from "../StockBadge/StockBadge.jsx";
 import styles from "./ProductCard.module.css";
@@ -30,8 +31,8 @@ function ProductCard({ product, onWishlist }) {
         >
           ♥
         </button>
-        <img
-          src={product.image_url || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"}
+        <ProductImage
+          src={product.image_url}
           alt={product.name}
           className={styles.image}
           loading="lazy"

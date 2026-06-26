@@ -5,7 +5,7 @@ import ProductCard from "../../components/product/ProductCard/ProductCard.jsx";
 import ProductCardSkeleton from "../../components/product/ProductCardSkeleton/ProductCardSkeleton.jsx";
 import FilterPanel from "../../components/search/FilterPanel/FilterPanel.jsx";
 import SortDropdown from "../../components/search/SortDropdown/SortDropdown.jsx";
-import Button from "../../components/common/Button/Button.jsx";
+import Pagination from "../../components/common/Pagination/Pagination.jsx";
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
 import { useToast } from "../../hooks/useToast.js";
 import styles from "./Products.module.css";
@@ -37,10 +37,12 @@ function Products() {
       setMeta(res.data.meta || {});
     } catch {
       setProducts([]);
+      setMeta({ page: 1, total: 0, total_pages: 0 });
+      showToast("Unable to load products. Please try again.", "error");
     } finally {
       setLoading(false);
     }
-  }, [sort, page, filters]);
+  }, [sort, page, filters, showToast]);
 
   useEffect(() => {
     fetchProducts();
@@ -62,6 +64,13 @@ function Products() {
         else prev.delete(k);
       });
       prev.set("page", "1");
+      return prev;
+    });
+  };
+
+  const handlePageChange = (nextPage) => {
+    setSearchParams((prev) => {
+      prev.set("page", String(nextPage));
       return prev;
     });
   };
@@ -90,7 +99,11 @@ function Products() {
               ))}
             </div>
           ) : products.length === 0 ? (
-            <EmptyState icon="🛍️" title="No products found" description="Try adjusting your filters." />
+            <EmptyState
+              icon="🛍️"
+              title="No products found"
+              description="Try adjusting your filters or check back later."
+            />
           ) : (
             <div className={styles.grid}>
               {products.map((p) => (
@@ -99,25 +112,11 @@ function Products() {
             </div>
           )}
 
-          {meta.total_pages > 1 && (
-            <div className={styles.pagination}>
-              <Button
-                variant="secondary"
-                disabled={page <= 1}
-                onClick={() => setSearchParams((p) => { p.set("page", String(page - 1)); return p; })}
-              >
-                Previous
-              </Button>
-              <span>Page {page} of {meta.total_pages}</span>
-              <Button
-                variant="secondary"
-                disabled={page >= meta.total_pages}
-                onClick={() => setSearchParams((p) => { p.set("page", String(page + 1)); return p; })}
-              >
-                Next
-              </Button>
-            </div>
-          )}
+          <Pagination
+            page={page}
+            totalPages={meta.total_pages}
+            onPageChange={handlePageChange}
+          />
         </div>
       </div>
     </div>

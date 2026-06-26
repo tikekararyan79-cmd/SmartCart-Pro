@@ -14,9 +14,6 @@ from app.schemas.auth_schema import (
     ResetPasswordSchema,
     UpdateProfileSchema,
 )
-from app.utils.validators import is_valid_email
-
-
 class AuthServiceError(Exception):
     def __init__(self, message, status_code=400):
         self.message = message

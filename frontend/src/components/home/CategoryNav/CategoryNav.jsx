@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import categoryApi from "../../../api/categoryApi.js";
+import ProductImage from "../../common/ProductImage/ProductImage.jsx";
 import Skeleton from "../../common/Skeleton/Skeleton.jsx";
 import styles from "./CategoryNav.module.css";
 
@@ -19,7 +20,7 @@ function CategoryNav() {
   if (loading) {
     return (
       <div className={styles.nav}>
-        <div className="container" style={{ display: "flex", gap: "1rem" }}>
+        <div className={`container ${styles.skeletonRow}`}>
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <Skeleton key={i} width={88} height={88} />
           ))}
@@ -28,12 +29,14 @@ function CategoryNav() {
     );
   }
 
+  if (categories.length === 0) return null;
+
   return (
     <nav className={styles.nav} aria-label="Categories">
       <div className={`container ${styles.list}`}>
         {categories.map((cat) => (
           <Link key={cat.id} to={`/categories/${cat.slug}`} className={styles.item}>
-            <img
+            <ProductImage
               src={cat.image_url}
               alt={cat.name}
               className={styles.icon}

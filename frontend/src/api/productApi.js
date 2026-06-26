@@ -3,7 +3,7 @@ import axiosClient from "./axiosClient.js";
 const PRODUCTS_BASE = "/products";
 
 export const productApi = {
-  getAll: (params) => axiosClient.get(PRODUCTS_BASE, { params }),
+  getAll: (params) => axiosClient.get(`${PRODUCTS_BASE}/`, { params }),
   getBySlug: (slug) => axiosClient.get(`${PRODUCTS_BASE}/${slug}`),
   getFeatured: (limit = 12) => axiosClient.get(`${PRODUCTS_BASE}/featured`, { params: { limit } }),
   getDeals: (limit = 12) => axiosClient.get(`${PRODUCTS_BASE}/deals`, { params: { limit } }),

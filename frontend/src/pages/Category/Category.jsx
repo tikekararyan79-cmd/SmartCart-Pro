@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import categoryApi from "../../api/categoryApi.js";
 import ProductCard from "../../components/product/ProductCard/ProductCard.jsx";
 import ProductCardSkeleton from "../../components/product/ProductCardSkeleton/ProductCardSkeleton.jsx";
 import SortDropdown from "../../components/search/SortDropdown/SortDropdown.jsx";
+import Pagination from "../../components/common/Pagination/Pagination.jsx";
 import Breadcrumb from "../../components/layout/Breadcrumb/Breadcrumb.jsx";
-import Button from "../../components/common/Button/Button.jsx";
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
 import Loader from "../../components/common/Loader/Loader.jsx";
 import { useToast } from "../../hooks/useToast.js";
@@ -13,6 +13,7 @@ import styles from "./Category.module.css";
 
 function Category() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { showToast } = useToast();
   const sort = searchParams.get("sort") || "newest";
@@ -22,9 +23,11 @@ function Category() {
   const [products, setProducts] = useState([]);
   const [meta, setMeta] = useState({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   const fetchCategory = useCallback(async () => {
     setLoading(true);
+    setError(false);
     try {
       const res = await categoryApi.getBySlug(slug, { sort, page, per_page: 20 });
       setCategory(res.data.data.category);
@@ -33,21 +36,34 @@ function Category() {
     } catch {
       setCategory(null);
       setProducts([]);
+      setMeta({});
+      setError(true);
+      showToast("Unable to load category. Please try again.", "error");
     } finally {
       setLoading(false);
     }
-  }, [slug, sort, page]);
+  }, [slug, sort, page, showToast]);
 
   useEffect(() => {
     fetchCategory();
   }, [fetchCategory]);
+
+  const handlePageChange = (nextPage) => {
+    setSearchParams({ sort, page: String(nextPage) });
+  };
 
   if (loading && !category) return <Loader fullPage message="Loading category..." />;
 
   if (!category) {
     return (
       <div className="container page-content">
-        <EmptyState icon="📂" title="Category not found" />
+        <EmptyState
+          icon="📂"
+          title="Category not found"
+          description={error ? "We couldn't load this category right now." : "This category may no longer exist."}
+          actionLabel="Browse Products"
+          onAction={() => navigate("/products")}
+        />
       </div>
     );
   }
@@ -75,7 +91,13 @@ function Category() {
           ))}
         </div>
       ) : products.length === 0 ? (
-        <EmptyState icon="📦" title="No products in this category" />
+        <EmptyState
+          icon="📦"
+          title="No products in this category"
+          description="Check back later or browse other categories."
+          actionLabel="Browse Products"
+          onAction={() => navigate("/products")}
+        />
       ) : (
         <div className={styles.grid}>
           {products.map((p) => (
@@ -88,25 +110,11 @@ function Category() {
         </div>
       )}
 
-      {meta.total_pages > 1 && (
-        <div className={styles.pagination}>
-          <Button
-            variant="secondary"
-            disabled={page <= 1}
-            onClick={() => setSearchParams({ sort, page: String(page - 1) })}
-          >
-            Previous
-          </Button>
-          <span>Page {page} of {meta.total_pages}</span>
-          <Button
-            variant="secondary"
-            disabled={page >= meta.total_pages}
-            onClick={() => setSearchParams({ sort, page: String(page + 1) })}
-          >
-            Next
-          </Button>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        totalPages={meta.total_pages}
+        onPageChange={handlePageChange}
+      />
     </div>
   );
 }

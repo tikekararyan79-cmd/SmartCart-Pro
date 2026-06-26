@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../../hooks/useAuth.js";
 import { useCart } from "../../../hooks/useCart.js";
@@ -11,18 +12,22 @@ function Navbar() {
   const { isAuthenticated, user, logout } = useAuth();
   const { itemCount } = useCart();
   const { showToast } = useToast();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLogout = async () => {
+    setMenuOpen(false);
     await logout();
     showToast("Logged out successfully.", "success");
     navigate("/login");
   };
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <header className={styles.navbar}>
       <div className={`container ${styles.inner}`}>
-        <Link to="/" className={styles.logo}>
-          <span className={styles.logoIcon}>🛒</span>
+        <Link to="/" className={styles.logo} onClick={closeMenu}>
+          <span className={styles.logoIcon} aria-hidden="true">🛒</span>
           <span className={styles.logoText}>{APP_NAME}</span>
         </Link>
 
@@ -30,11 +35,27 @@ function Navbar() {
           <SearchBar />
         </div>
 
-        <nav className={styles.navLinks}>
+        <button
+          type="button"
+          className={styles.menuToggle}
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+        >
+          <span className={styles.menuIcon} aria-hidden="true">
+            {menuOpen ? "✕" : "☰"}
+          </span>
+        </button>
+
+        <nav
+          id="main-nav"
+          className={`${styles.navLinks} ${menuOpen ? styles.navOpen : ""}`}
+        >
           {isAuthenticated ? (
             <div className={styles.accountMenu}>
-              <Link to="/account" className={styles.navLink}>
-                <span className={styles.navIcon}>👤</span>
+              <Link to="/account" className={styles.navLink} onClick={closeMenu}>
+                <span className={styles.navIcon} aria-hidden="true">👤</span>
                 <span className={styles.navLabel}>{user?.name?.split(" ")[0] || "Account"}</span>
               </Link>
               <button type="button" onClick={handleLogout} className={styles.navLink}>
@@ -42,19 +63,19 @@ function Navbar() {
               </button>
             </div>
           ) : (
-            <Link to="/login" className={styles.navLink}>
-              <span className={styles.navIcon}>👤</span>
+            <Link to="/login" className={styles.navLink} onClick={closeMenu}>
+              <span className={styles.navIcon} aria-hidden="true">👤</span>
               <span className={styles.navLabel}>Login</span>
             </Link>
           )}
 
-          <Link to="/wishlist" className={styles.navLink}>
-            <span className={styles.navIcon}>♥</span>
+          <Link to="/wishlist" className={styles.navLink} onClick={closeMenu}>
+            <span className={styles.navIcon} aria-hidden="true">♥</span>
             <span className={styles.navLabel}>Wishlist</span>
           </Link>
 
-          <Link to="/cart" className={styles.navLink}>
-            <span className={styles.navIcon}>🛍</span>
+          <Link to="/cart" className={styles.navLink} onClick={closeMenu}>
+            <span className={styles.navIcon} aria-hidden="true">🛍</span>
             <span className={styles.navLabel}>Cart</span>
             {itemCount > 0 && <span className={styles.badge}>{itemCount}</span>}
           </Link>

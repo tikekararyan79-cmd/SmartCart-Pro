@@ -2,7 +2,6 @@
   display: grid;
   grid-template-columns: 240px 1fr;
   gap: var(--space-8);
-  padding: var(--space-8) var(--space-4);
   min-height: calc(100vh - var(--navbar-height) - 200px);
 }
 
@@ -50,6 +49,13 @@
 
   .nav {
     flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--space-2);
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
   }
 }

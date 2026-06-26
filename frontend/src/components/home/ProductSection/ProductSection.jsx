@@ -4,7 +4,14 @@ import ProductCardSkeleton from "../../product/ProductCardSkeleton/ProductCardSk
 import EmptyState from "../../common/EmptyState/EmptyState.jsx";
 import styles from "./ProductSection.module.css";
 
-function ProductSection({ title, products, loading, viewAllLink, onWishlist }) {
+function ProductSection({
+  title,
+  products,
+  loading,
+  viewAllLink,
+  emptyDescription = "No products available in this section.",
+  onWishlist,
+}) {
   return (
     <section className={styles.section}>
       <div className={styles.header}>
@@ -23,7 +30,7 @@ function ProductSection({ title, products, loading, viewAllLink, onWishlist }) {
           ))}
         </div>
       ) : products.length === 0 ? (
-        <EmptyState icon="📦" title="No products yet" description="" />
+        <EmptyState icon="📦" title="No products yet" description={emptyDescription} />
       ) : (
         <div className={styles.grid}>
           {products.map((product) => (

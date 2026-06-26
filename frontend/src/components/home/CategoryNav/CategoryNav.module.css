@@ -50,3 +50,9 @@
   text-align: center;
   white-space: nowrap;
 }
+
+.skeletonRow {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+}

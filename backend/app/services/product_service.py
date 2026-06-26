@@ -1,8 +1,7 @@
 """Product catalog business logic."""
 
-from sqlalchemy import asc, desc, func, or_
+from sqlalchemy import asc, desc, or_
 
-from app.extensions import db
 from app.models.brand import Brand
 from app.models.category import Category
 from app.models.product import Product

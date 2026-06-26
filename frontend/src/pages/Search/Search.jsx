@@ -5,7 +5,7 @@ import ProductCard from "../../components/product/ProductCard/ProductCard.jsx";
 import ProductCardSkeleton from "../../components/product/ProductCardSkeleton/ProductCardSkeleton.jsx";
 import FilterPanel from "../../components/search/FilterPanel/FilterPanel.jsx";
 import SortDropdown from "../../components/search/SortDropdown/SortDropdown.jsx";
-import Button from "../../components/common/Button/Button.jsx";
+import Pagination from "../../components/common/Pagination/Pagination.jsx";
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
 import { useToast } from "../../hooks/useToast.js";
 import styles from "./Search.module.css";
@@ -39,10 +39,12 @@ function Search() {
       setMeta(res.data.meta || {});
     } catch {
       setProducts([]);
+      setMeta({ total: 0, total_pages: 0 });
+      showToast("Unable to load search results. Please try again.", "error");
     } finally {
       setLoading(false);
     }
-  }, [query, sort, page, filters]);
+  }, [query, sort, page, filters, showToast]);
 
   useEffect(() => {
     fetchResults();
@@ -56,6 +58,13 @@ function Search() {
         else prev.delete(k);
       });
       prev.set("page", "1");
+      return prev;
+    });
+  };
+
+  const handlePageChange = (nextPage) => {
+    setSearchParams((prev) => {
+      prev.set("page", String(nextPage));
       return prev;
     });
   };
@@ -96,7 +105,7 @@ function Search() {
             <EmptyState
               icon="🔍"
               title="No results found"
-              description="Try different keywords or adjust filters."
+              description="Try different keywords or adjust your filters."
             />
           ) : (
             <div className={styles.grid}>
@@ -110,25 +119,11 @@ function Search() {
             </div>
           )}
 
-          {meta.total_pages > 1 && (
-            <div className={styles.pagination}>
-              <Button
-                variant="secondary"
-                disabled={page <= 1}
-                onClick={() => setSearchParams((p) => { p.set("page", String(page - 1)); return p; })}
-              >
-                Previous
-              </Button>
-              <span>Page {page} of {meta.total_pages}</span>
-              <Button
-                variant="secondary"
-                disabled={page >= meta.total_pages}
-                onClick={() => setSearchParams((p) => { p.set("page", String(page + 1)); return p; })}
-              >
-                Next
-              </Button>
-            </div>
-          )}
+          <Pagination
+            page={page}
+            totalPages={meta.total_pages}
+            onPageChange={handlePageChange}
+          />
         </div>
       </div>
     </div>
