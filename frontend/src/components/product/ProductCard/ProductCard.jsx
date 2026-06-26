@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import { formatCurrency } from "../../../utils/formatCurrency.js";
 import { calculateDiscount } from "../../../services/priceCalculator.js";
@@ -6,7 +7,7 @@ import RatingStars from "../RatingStars/RatingStars.jsx";
 import StockBadge from "../StockBadge/StockBadge.jsx";
 import styles from "./ProductCard.module.css";
 
-function ProductCard({ product, onWishlist }) {
+function ProductCard({ product, onWishlist, reason }) {
   if (!product) return null;
 
   const discount = product.discount_percent ?? calculateDiscount(product.price, product.original_price);
@@ -20,6 +21,7 @@ function ProductCard({ product, onWishlist }) {
 
   return (
     <Link to={`/products/${product.slug}`} className={styles.card}>
+      {reason && <span className={styles.reasonBadge}>{reason}</span>}
       <div className={styles.imageWrapper}>
         {discount > 0 && <span className={styles.discountBadge}>{discount}% OFF</span>}
         {product.is_deal && <span className={styles.dealBadge}>Deal</span>}
@@ -55,4 +57,4 @@ function ProductCard({ product, onWishlist }) {
   );
 }
 
-export default ProductCard;
+export default memo(ProductCard);

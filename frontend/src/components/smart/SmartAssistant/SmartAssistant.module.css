@@ -1,0 +1,151 @@
+.fab {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--font-size-xl);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-modal, 1000);
+}
+
+.panel {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  width: min(380px, calc(100vw - 2rem));
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-modal, 1000);
+  overflow: hidden;
+}
+
+.panelMinimized {
+  height: auto;
+}
+
+.panelMaximized {
+  width: min(560px, calc(100vw - 1rem));
+  height: min(720px, calc(100vh - 2rem));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.header small {
+  display: block;
+  opacity: 0.85;
+  font-size: var(--font-size-xs);
+}
+
+.headerActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.headerActions button {
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  background: var(--color-gray-50);
+}
+
+.userMsg,
+.botMsg {
+  max-width: 90%;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.userMsg {
+  align-self: flex-end;
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.botMsg {
+  align-self: flex-start;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.productList {
+  margin-top: var(--space-2);
+  padding-left: var(--space-4);
+}
+
+.productList a {
+  color: var(--color-primary);
+}
+
+.actionBtn {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--font-size-xs);
+}
+
+.quickReplies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.quickReplies button {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-white);
+  font-size: var(--font-size-xs);
+}
+
+.inputRow {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.inputRow input {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.inputRow button {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: var(--font-size-sm);
+}

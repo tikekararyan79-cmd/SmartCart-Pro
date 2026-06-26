@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import productApi from "../../api/productApi.js";
+import recommendationApi from "../../api/recommendationApi.js";
 import reviewApi from "../../api/reviewApi.js";
 import { useAuth } from "../../hooks/useAuth.js";
+import usePageMeta from "../../hooks/usePageMeta.js";
+import useRecentlyViewed from "../../hooks/useRecentlyViewed.js";
 import { useToast } from "../../hooks/useToast.js";
+import { useWishlistToggle } from "../../hooks/useWishlistToggle.js";
 import Breadcrumb from "../../components/layout/Breadcrumb/Breadcrumb.jsx";
 import ProductGallery from "../../components/product/ProductGallery/ProductGallery.jsx";
 import RatingStars from "../../components/product/RatingStars/RatingStars.jsx";
@@ -12,7 +16,7 @@ import ProductActions from "../../components/product/ProductActions/ProductActio
 import SpecTable from "../../components/product/SpecTable/SpecTable.jsx";
 import ReviewList from "../../components/product/ReviewList/ReviewList.jsx";
 import ReviewForm from "../../components/product/ReviewForm/ReviewForm.jsx";
-import ProductSection from "../../components/home/ProductSection/ProductSection.jsx";
+import RecommendationSection from "../../components/recommendations/RecommendationSection/RecommendationSection.jsx";
 import Loader from "../../components/common/Loader/Loader.jsx";
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
 import { formatCurrency } from "../../utils/formatCurrency.js";
@@ -23,13 +27,21 @@ function ProductDetail() {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const { showToast } = useToast();
+  const handleWishlist = useWishlistToggle();
+  const { trackProduct } = useRecentlyViewed();
   const [product, setProduct] = useState(null);
-  const [recommended, setRecommended] = useState([]);
+  const [similar, setSimilar] = useState([]);
+  const [boughtTogether, setBoughtTogether] = useState([]);
   const [reviews, setReviews] = useState([]);
   const [canReview, setCanReview] = useState(false);
   const [reviewLoading, setReviewLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  usePageMeta({
+    title: product?.name,
+    description: product?.short_description || product?.description,
+  });
 
   const loadReviews = async (productId) => {
     try {
@@ -47,7 +59,8 @@ function ProductDetail() {
       setLoading(true);
       setError(false);
       setProduct(null);
-      setRecommended([]);
+      setSimilar([]);
+      setBoughtTogether([]);
       setReviews([]);
       setCanReview(false);
 
@@ -57,6 +70,7 @@ function ProductDetail() {
         const productData = res.data.data;
         setProduct(productData);
         setReviews(productData.reviews || []);
+        trackProduct(productData);
         await loadReviews(productData.id);
 
         if (isAuthenticated) {
@@ -71,12 +85,19 @@ function ProductDetail() {
         }
 
         try {
-          const recRes = await productApi.getRecommended(slug);
+          const [similarRes, boughtRes] = await Promise.all([
+            recommendationApi.getSimilar(slug),
+            recommendationApi.getBoughtTogether(slug),
+          ]);
           if (!cancelled) {
-            setRecommended(recRes.data.data || []);
+            setSimilar(similarRes.data.data || []);
+            setBoughtTogether(boughtRes.data.data || []);
           }
         } catch {
-          if (!cancelled) setRecommended([]);
+          if (!cancelled) {
+            setSimilar([]);
+            setBoughtTogether([]);
+          }
         }
       } catch {
         if (!cancelled) setError(true);
@@ -89,7 +110,7 @@ function ProductDetail() {
     return () => {
       cancelled = true;
     };
-  }, [slug, isAuthenticated]);
+  }, [slug, isAuthenticated, trackProduct]);
 
   const handleSubmitReview = async (payload) => {
     if (!product) return;
@@ -195,8 +216,22 @@ function ProductDetail() {
         <ReviewList reviews={reviews} />
       </section>
 
-      {recommended.length > 0 && (
-        <ProductSection title="You may also like" products={recommended} loading={false} />
+      {similar.length > 0 && (
+        <RecommendationSection
+          title="You may also like"
+          items={similar}
+          loading={false}
+          onWishlist={handleWishlist}
+        />
+      )}
+
+      {boughtTogether.length > 0 && (
+        <RecommendationSection
+          title="Frequently bought together"
+          items={boughtTogether}
+          loading={false}
+          onWishlist={handleWishlist}
+        />
       )}
     </div>
   );

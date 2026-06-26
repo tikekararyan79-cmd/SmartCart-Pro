@@ -42,6 +42,16 @@ function HeroCarousel() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
+    SLIDES.forEach((slide) => {
+      const link = document.createElement("link");
+      link.rel = "preload";
+      link.as = "image";
+      link.href = slide.image;
+      document.head.appendChild(link);
+    });
+  }, []);
+
+  useEffect(() => {
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % SLIDES.length);
     }, 5000);
@@ -54,9 +64,15 @@ function HeroCarousel() {
         className={styles.slides}
         style={{ transform: `translateX(-${active * 100}%)` }}
       >
-        {SLIDES.map((slide) => (
+        {SLIDES.map((slide, index) => (
           <div key={slide.title} className={styles.slide}>
-            <img src={slide.image} alt={slide.title} className={styles.image} />
+            <img
+              src={slide.image}
+              alt={slide.title}
+              className={styles.image}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+            />
             <div className={styles.overlay}>
               <div className={styles.content}>
                 <span className={styles.badge}>{slide.badge}</span>

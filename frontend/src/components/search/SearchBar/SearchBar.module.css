@@ -30,7 +30,15 @@
   background: var(--color-primary-dark);
 }
 
-.suggestions {
+.voiceBtn {
+  padding: var(--space-3);
+  background: var(--color-gray-100);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dropdown {
   position: absolute;
   top: calc(100% + var(--space-2));
   left: 0;
@@ -39,8 +47,37 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
   z-index: var(--z-dropdown);
-  max-height: 360px;
+  max-height: 420px;
   overflow-y: auto;
+}
+
+.searchGroup {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.groupTitle {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chips button {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-gray-50);
+  font-size: var(--font-size-xs);
+}
+
+.suggestions {
   list-style: none;
 }
 
