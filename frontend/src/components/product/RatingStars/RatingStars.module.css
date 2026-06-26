@@ -1,0 +1,27 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stars {
+  color: var(--color-accent);
+  letter-spacing: -1px;
+}
+
+.sm .stars {
+  font-size: var(--font-size-xs);
+}
+
+.md .stars {
+  font-size: var(--font-size-sm);
+}
+
+.lg .stars {
+  font-size: var(--font-size-base);
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}

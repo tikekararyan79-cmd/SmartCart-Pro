@@ -1,0 +1,11 @@
+.home {
+  padding-bottom: var(--space-8);
+}
+
+.sections {
+  padding-bottom: var(--space-12);
+}
+
+.section {
+  margin-bottom: var(--space-12);
+}

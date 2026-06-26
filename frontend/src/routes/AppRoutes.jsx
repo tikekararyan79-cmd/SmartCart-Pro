@@ -1,0 +1,60 @@
+import { Routes, Route } from "react-router-dom";
+import Home from "../pages/Home/Home.jsx";
+import Products from "../pages/Products/Products.jsx";
+import ProductDetail from "../pages/ProductDetail/ProductDetail.jsx";
+import Search from "../pages/Search/Search.jsx";
+import Category from "../pages/Category/Category.jsx";
+import Cart from "../pages/Cart/Cart.jsx";
+import Checkout from "../pages/Checkout/Checkout.jsx";
+import Orders from "../pages/Orders/Orders.jsx";
+import OrderDetail from "../pages/OrderDetail/OrderDetail.jsx";
+import Wishlist from "../pages/Wishlist/Wishlist.jsx";
+import Login from "../pages/Auth/Login.jsx";
+import Signup from "../pages/Auth/Signup.jsx";
+import ForgotPassword from "../pages/Auth/ForgotPassword.jsx";
+import ResetPassword from "../pages/Auth/ResetPassword.jsx";
+import Profile from "../pages/Account/Profile.jsx";
+import Addresses from "../pages/Account/Addresses.jsx";
+import Security from "../pages/Account/Security.jsx";
+import AccountLayout from "../pages/Account/AccountLayout.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
+import GuestRoute from "./GuestRoute.jsx";
+import NotFound from "../pages/NotFound/NotFound.jsx";
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/products" element={<Products />} />
+      <Route path="/products/:slug" element={<ProductDetail />} />
+      <Route path="/categories/:slug" element={<Category />} />
+      <Route path="/search" element={<Search />} />
+      <Route path="/cart" element={<Cart />} />
+
+      <Route element={<GuestRoute />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
+      </Route>
+
+      <Route element={<ProtectedRoute />}>
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/orders" element={<Orders />} />
+        <Route path="/orders/:orderId" element={<OrderDetail />} />
+        <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/account" element={<AccountLayout />}>
+          <Route index element={<Profile />} />
+          <Route path="addresses" element={<Addresses />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="wishlist" element={<Wishlist />} />
+          <Route path="security" element={<Security />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
+
+export default AppRoutes;

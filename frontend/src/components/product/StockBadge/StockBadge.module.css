@@ -1,0 +1,23 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+
+.inStock {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.lowStock {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.outOfStock {
+  background: var(--color-error-light);
+  color: var(--color-error);
+}
