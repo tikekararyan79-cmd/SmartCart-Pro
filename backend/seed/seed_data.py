@@ -121,6 +121,33 @@ def seed_catalog():
 
     db.session.commit()
     print(f"Seeded {len(CATEGORIES)} categories, {len(BRANDS)} brands, {len(PRODUCTS)} products.")
+    seed_coupons()
+
+
+def seed_coupons():
+    from app.models.coupon import Coupon
+    from seed.coupons_data import COUPONS
+
+    if Coupon.query.count() > 0:
+        print("Coupons already seeded. Skipping.")
+        return
+
+    for coupon_data in COUPONS:
+        db.session.add(
+            Coupon(
+                code=coupon_data["code"],
+                description=coupon_data["description"],
+                discount_type=coupon_data["discount_type"],
+                discount_value=coupon_data["discount_value"],
+                min_order_amount=coupon_data["min_order_amount"],
+                max_discount=coupon_data.get("max_discount"),
+                usage_limit=coupon_data.get("usage_limit"),
+                used_count=0,
+                is_active=True,
+            )
+        )
+    db.session.commit()
+    print(f"Seeded {len(COUPONS)} coupons.")
 
 
 if __name__ == "__main__":

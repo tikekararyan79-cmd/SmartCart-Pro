@@ -1,46 +1,73 @@
 """Cart routes."""
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, request
+from flask_jwt_extended import get_jwt_identity
+
+from app.middleware.auth_middleware import jwt_required_custom
+from app.services.cart_service import (
+    add_to_cart,
+    apply_coupon_to_cart,
+    get_cart,
+    remove_cart_item,
+    update_cart_item,
+)
+from app.services.commerce_errors import CommerceServiceError
+from app.utils.response_helpers import error_response, success_response
 
 cart_bp = Blueprint("cart", __name__)
 
 
 @cart_bp.route("/", methods=["GET"])
-def get_cart():
-    return jsonify({"success": True, "message": "Cart endpoint — Phase 4", "data": []})
+@jwt_required_custom
+def get_cart_route():
+    try:
+        user_id = int(get_jwt_identity())
+        coupon_code = request.args.get("coupon_code")
+        data = get_cart(user_id, coupon_code)
+        return success_response("Cart fetched successfully.", data)
+    except CommerceServiceError as err:
+        return error_response(err.message, status=err.status_code)
 
 
 @cart_bp.route("/", methods=["POST"])
-def add_to_cart():
-    return jsonify(
-        {"success": False, "message": "Add to cart — Phase 4", "data": None}
-    ), 501
+@jwt_required_custom
+def add_to_cart_route():
+    try:
+        user_id = int(get_jwt_identity())
+        data = add_to_cart(user_id, request.get_json())
+        return success_response("Item added to cart.", data, status=201)
+    except CommerceServiceError as err:
+        return error_response(err.message, status=err.status_code)
 
 
 @cart_bp.route("/<int:item_id>", methods=["PUT"])
-def update_cart_item(item_id):
-    return jsonify(
-        {
-            "success": False,
-            "message": f"Update cart item {item_id} — Phase 4",
-            "data": None,
-        }
-    ), 501
+@jwt_required_custom
+def update_cart_item_route(item_id):
+    try:
+        user_id = int(get_jwt_identity())
+        data = update_cart_item(user_id, item_id, request.get_json())
+        return success_response("Cart item updated.", data)
+    except CommerceServiceError as err:
+        return error_response(err.message, status=err.status_code)
 
 
 @cart_bp.route("/<int:item_id>", methods=["DELETE"])
-def remove_cart_item(item_id):
-    return jsonify(
-        {
-            "success": False,
-            "message": f"Remove cart item {item_id} — Phase 4",
-            "data": None,
-        }
-    ), 501
+@jwt_required_custom
+def remove_cart_item_route(item_id):
+    try:
+        user_id = int(get_jwt_identity())
+        data = remove_cart_item(user_id, item_id)
+        return success_response("Item removed from cart.", data)
+    except CommerceServiceError as err:
+        return error_response(err.message, status=err.status_code)
 
 
 @cart_bp.route("/apply-coupon", methods=["POST"])
-def apply_coupon():
-    return jsonify(
-        {"success": False, "message": "Apply coupon — Phase 4", "data": None}
-    ), 501
+@jwt_required_custom
+def apply_coupon_route():
+    try:
+        user_id = int(get_jwt_identity())
+        data = apply_coupon_to_cart(user_id, request.get_json())
+        return success_response("Coupon applied successfully.", data)
+    except CommerceServiceError as err:
+        return error_response(err.message, status=err.status_code)
