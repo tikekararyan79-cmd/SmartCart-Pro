@@ -8,11 +8,13 @@ import SortDropdown from "../../components/search/SortDropdown/SortDropdown.jsx"
 import Pagination from "../../components/common/Pagination/Pagination.jsx";
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
 import { useToast } from "../../hooks/useToast.js";
+import { useWishlistToggle } from "../../hooks/useWishlistToggle.js";
 import styles from "./Products.module.css";
 
 function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { showToast } = useToast();
+  const handleWishlist = useWishlistToggle();
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [meta, setMeta] = useState({ page: 1, total: 0, total_pages: 0 });
@@ -74,8 +76,6 @@ function Products() {
       return prev;
     });
   };
-
-  const handleWishlist = () => showToast("Wishlist coming in Phase 5!", "info");
 
   return (
     <div className={`container page-content ${styles.page}`}>

@@ -8,11 +8,13 @@ import SortDropdown from "../../components/search/SortDropdown/SortDropdown.jsx"
 import Pagination from "../../components/common/Pagination/Pagination.jsx";
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
 import { useToast } from "../../hooks/useToast.js";
+import { useWishlistToggle } from "../../hooks/useWishlistToggle.js";
 import styles from "./Search.module.css";
 
 function Search() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { showToast } = useToast();
+  const handleWishlist = useWishlistToggle();
   const query = searchParams.get("q") || "";
   const sort = searchParams.get("sort") || (query ? "relevance" : "newest");
   const page = Number(searchParams.get("page")) || 1;
@@ -113,7 +115,7 @@ function Search() {
                 <ProductCard
                   key={p.id}
                   product={p}
-                  onWishlist={() => showToast("Wishlist coming in Phase 5!", "info")}
+                  onWishlist={handleWishlist}
                 />
               ))}
             </div>

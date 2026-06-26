@@ -9,6 +9,7 @@ import Breadcrumb from "../../components/layout/Breadcrumb/Breadcrumb.jsx";
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
 import Loader from "../../components/common/Loader/Loader.jsx";
 import { useToast } from "../../hooks/useToast.js";
+import { useWishlistToggle } from "../../hooks/useWishlistToggle.js";
 import styles from "./Category.module.css";
 
 function Category() {
@@ -16,6 +17,7 @@ function Category() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const { showToast } = useToast();
+  const handleWishlist = useWishlistToggle();
   const sort = searchParams.get("sort") || "newest";
   const page = Number(searchParams.get("page")) || 1;
 
@@ -104,7 +106,7 @@ function Category() {
             <ProductCard
               key={p.id}
               product={p}
-              onWishlist={() => showToast("Wishlist coming in Phase 5!", "info")}
+              onWishlist={handleWishlist}
             />
           ))}
         </div>

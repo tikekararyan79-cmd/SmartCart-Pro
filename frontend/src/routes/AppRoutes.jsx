@@ -29,7 +29,6 @@ function AppRoutes() {
       <Route path="/products/:slug" element={<ProductDetail />} />
       <Route path="/categories/:slug" element={<Category />} />
       <Route path="/search" element={<Search />} />
-      <Route path="/cart" element={<Cart />} />
 
       <Route element={<GuestRoute />}>
         <Route path="/login" element={<Login />} />
@@ -39,6 +38,7 @@ function AppRoutes() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
+        <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/orders/:orderId" element={<OrderDetail />} />

@@ -15,6 +15,15 @@ export const ORDER_STATUS = {
   CANCELLED: "cancelled",
 };
 
+export const ORDER_STATUS_LABELS = {
+  placed: "Placed",
+  confirmed: "Confirmed",
+  shipped: "Shipped",
+  out_for_delivery: "Out for Delivery",
+  delivered: "Delivered",
+  cancelled: "Cancelled",
+};
+
 export const PAYMENT_METHODS = {
   COD: "cod",
   UPI: "upi",

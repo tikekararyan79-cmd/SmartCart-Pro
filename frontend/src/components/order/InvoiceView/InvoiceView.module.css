@@ -1,0 +1,27 @@
+.invoice {
+  background: var(--color-gray-50);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.title {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-3);
+}
+
+.message {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.meta {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.note {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

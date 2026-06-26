@@ -5,10 +5,12 @@ import ProductSection from "../../components/home/ProductSection/ProductSection.
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
 import productApi from "../../api/productApi.js";
 import { useToast } from "../../hooks/useToast.js";
+import { useWishlistToggle } from "../../hooks/useWishlistToggle.js";
 import styles from "./Home.module.css";
 
 function Home() {
   const { showToast } = useToast();
+  const handleWishlist = useWishlistToggle();
   const errorShown = useRef(false);
   const [sections, setSections] = useState({
     deals: { data: [], loading: true },
@@ -45,10 +47,6 @@ function Home() {
     fetchSection("bestSellers", () => productApi.getBestSellers());
     fetchSection("recommended", () => productApi.getRecommended());
   }, [showToast]);
-
-  const handleWishlist = () => {
-    showToast("Wishlist feature coming in Phase 5!", "info");
-  };
 
   return (
     <div className={styles.home}>
