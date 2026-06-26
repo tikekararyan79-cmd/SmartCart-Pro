@@ -138,7 +138,7 @@ function Checkout() {
       const response = await checkoutApi.placeOrder(payloadBase);
       showToast("Order placed successfully!", "success");
       await fetchCart();
-      navigate(`/orders/${response.data.data.id}`, { replace: true });
+      navigate(`/orders/${response.data.data.id}/confirmation`, { replace: true });
     } catch (error) {
       showToast(error.response?.data?.message || "Unable to place order.", "error");
     } finally {

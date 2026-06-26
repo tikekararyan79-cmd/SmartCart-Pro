@@ -8,6 +8,8 @@ import Cart from "../pages/Cart/Cart.jsx";
 import Checkout from "../pages/Checkout/Checkout.jsx";
 import Orders from "../pages/Orders/Orders.jsx";
 import OrderDetail from "../pages/OrderDetail/OrderDetail.jsx";
+import OrderConfirmation from "../pages/OrderConfirmation/OrderConfirmation.jsx";
+import Invoice from "../pages/Invoice/Invoice.jsx";
 import Wishlist from "../pages/Wishlist/Wishlist.jsx";
 import Login from "../pages/Auth/Login.jsx";
 import Signup from "../pages/Auth/Signup.jsx";
@@ -41,6 +43,8 @@ function AppRoutes() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/orders" element={<Orders />} />
+        <Route path="/orders/:orderId/confirmation" element={<OrderConfirmation />} />
+        <Route path="/orders/:orderId/invoice" element={<Invoice />} />
         <Route path="/orders/:orderId" element={<OrderDetail />} />
         <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/account" element={<AccountLayout />}>

@@ -8,8 +8,8 @@ from app.services.commerce_errors import CommerceServiceError
 from app.services.order_service import (
     buy_again,
     cancel_order,
-    get_invoice_placeholder,
     get_order_detail,
+    get_order_invoice,
     list_orders,
 )
 from app.utils.response_helpers import error_response, success_response
@@ -56,8 +56,8 @@ def cancel_order_route(order_id):
 def order_invoice_route(order_id):
     try:
         user_id = int(get_jwt_identity())
-        data = get_invoice_placeholder(user_id, order_id)
-        return success_response("Invoice information fetched.", data)
+        data = get_order_invoice(user_id, order_id)
+        return success_response("Invoice fetched successfully.", data)
     except CommerceServiceError as err:
         return error_response(err.message, status=err.status_code)
 

@@ -4,7 +4,11 @@ import orderApi from "../../api/orderApi.js";
 import { useCart } from "../../hooks/useCart.js";
 import { useToast } from "../../hooks/useToast.js";
 import { formatCurrency } from "../../utils/formatCurrency.js";
-import { ORDER_STATUS_LABELS } from "../../utils/constants.js";
+import {
+  ORDER_STATUS_LABELS,
+  PAYMENT_METHOD_LABELS,
+  PAYMENT_STATUS_LABELS,
+} from "../../utils/constants.js";
 import OrderTracker from "../../components/order/OrderTracker/OrderTracker.jsx";
 import InvoiceView from "../../components/order/InvoiceView/InvoiceView.jsx";
 import ProductImage from "../../components/common/ProductImage/ProductImage.jsx";
@@ -93,9 +97,19 @@ function OrderDetail() {
         <div>
           <h1 className={styles.title}>{order.order_number}</h1>
           <p className={styles.meta}>
-            Placed on {new Date(order.created_at).toLocaleString("en-IN")} ·{" "}
-            {ORDER_STATUS_LABELS[order.status] || order.status}
+            Placed on {new Date(order.created_at).toLocaleString("en-IN")}
           </p>
+          <div className={styles.badges}>
+            <span className={`${styles.badge} ${styles.orderBadge}`}>
+              {ORDER_STATUS_LABELS[order.status] || order.status}
+            </span>
+            <span className={`${styles.badge} ${styles.paymentBadge}`}>
+              {PAYMENT_STATUS_LABELS[order.payment_status] || order.payment_status}
+            </span>
+            <span className={styles.badge}>
+              {PAYMENT_METHOD_LABELS[order.payment_method] || order.payment_method}
+            </span>
+          </div>
         </div>
         <div className={styles.actions}>
           <Button variant="secondary" onClick={handleBuyAgain} loading={actionLoading}>
@@ -143,7 +157,7 @@ function OrderDetail() {
             )}
           </section>
 
-          <InvoiceView invoice={invoice} />
+          <InvoiceView invoice={invoice} orderId={orderId} />
         </div>
 
         <aside className={styles.sidebar}>
@@ -157,7 +171,12 @@ function OrderDetail() {
               <span>Grand Total</span>
               <span>{formatCurrency(order.grand_total)}</span>
             </div>
-            <p className={styles.payment}>Payment: {order.payment_method?.toUpperCase()}</p>
+            <p className={styles.payment}>
+              Payment: {PAYMENT_METHOD_LABELS[order.payment_method] || order.payment_method}
+            </p>
+            <p className={styles.payment}>
+              Status: {PAYMENT_STATUS_LABELS[order.payment_status] || order.payment_status}
+            </p>
           </div>
         </aside>
       </div>

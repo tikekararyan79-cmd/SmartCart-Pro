@@ -3,6 +3,7 @@
 import secrets
 from datetime import datetime, timezone
 
+from flask import current_app
 from marshmallow import ValidationError
 
 from app.extensions import db
@@ -91,8 +92,24 @@ def _compute_checkout_totals(items, coupon_code=None):
     return totals, coupon, discount
 
 
+def _payment_status_for_method(payment_method):
+    if payment_method == "cod":
+        return "cod_pending"
+    if payment_method == "upi":
+        return "upi_pending"
+    return "pending"
+
+
+def _validate_payment_method(payment_method):
+    if payment_method == "cod" and not current_app.config.get("PAYMENT_COD_ENABLED", True):
+        raise CommerceServiceError("Cash on Delivery is currently unavailable.", 400)
+    if payment_method == "upi" and not current_app.config.get("PAYMENT_UPI_ENABLED", True):
+        raise CommerceServiceError("UPI payment is currently unavailable.", 400)
+
+
 def validate_checkout(user_id, data):
     payload = _validate_schema(CheckoutSchema(), data)
+    _validate_payment_method(payload["payment_method"])
     get_address(user_id, payload["address_id"])
     items = _resolve_checkout_items(user_id, payload)
     _validate_items_stock(items)
@@ -119,6 +136,7 @@ def validate_checkout(user_id, data):
 
 def place_order(user_id, data):
     payload = _validate_schema(CheckoutSchema(), data)
+    _validate_payment_method(payload["payment_method"])
     address = get_address(user_id, payload["address_id"])
     items = _resolve_checkout_items(user_id, payload)
     _validate_items_stock(items)
@@ -139,6 +157,7 @@ def place_order(user_id, data):
             discount=discount,
             grand_total=totals["grand_total"],
             payment_method=payload["payment_method"],
+            payment_status=_payment_status_for_method(payload["payment_method"]),
         )
         db.session.add(order)
         db.session.flush()

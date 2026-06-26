@@ -29,6 +29,19 @@ export const PAYMENT_METHODS = {
   UPI: "upi",
 };
 
+export const PAYMENT_METHOD_LABELS = {
+  cod: "Cash on Delivery",
+  upi: "UPI (Placeholder)",
+};
+
+export const PAYMENT_STATUS_LABELS = {
+  pending: "Pending",
+  cod_pending: "Pay on Delivery",
+  upi_pending: "UPI Pending",
+  paid: "Paid",
+  failed: "Failed",
+};
+
 export const SORT_OPTIONS = [
   { value: "relevance", label: "Relevance" },
   { value: "newest", label: "Newest First" },

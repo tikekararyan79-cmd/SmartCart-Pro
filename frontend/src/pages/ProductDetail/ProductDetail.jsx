@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import productApi from "../../api/productApi.js";
+import reviewApi from "../../api/reviewApi.js";
+import { useAuth } from "../../hooks/useAuth.js";
+import { useToast } from "../../hooks/useToast.js";
 import Breadcrumb from "../../components/layout/Breadcrumb/Breadcrumb.jsx";
 import ProductGallery from "../../components/product/ProductGallery/ProductGallery.jsx";
 import RatingStars from "../../components/product/RatingStars/RatingStars.jsx";
@@ -8,6 +11,7 @@ import StockBadge from "../../components/product/StockBadge/StockBadge.jsx";
 import ProductActions from "../../components/product/ProductActions/ProductActions.jsx";
 import SpecTable from "../../components/product/SpecTable/SpecTable.jsx";
 import ReviewList from "../../components/product/ReviewList/ReviewList.jsx";
+import ReviewForm from "../../components/product/ReviewForm/ReviewForm.jsx";
 import ProductSection from "../../components/home/ProductSection/ProductSection.jsx";
 import Loader from "../../components/common/Loader/Loader.jsx";
 import EmptyState from "../../components/common/EmptyState/EmptyState.jsx";
@@ -17,10 +21,24 @@ import styles from "./ProductDetail.module.css";
 function ProductDetail() {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
+  const { showToast } = useToast();
   const [product, setProduct] = useState(null);
   const [recommended, setRecommended] = useState([]);
+  const [reviews, setReviews] = useState([]);
+  const [canReview, setCanReview] = useState(false);
+  const [reviewLoading, setReviewLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+
+  const loadReviews = async (productId) => {
+    try {
+      const res = await reviewApi.getByProduct(productId, { per_page: 20 });
+      setReviews(res.data.data || []);
+    } catch {
+      setReviews([]);
+    }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -30,11 +48,27 @@ function ProductDetail() {
       setError(false);
       setProduct(null);
       setRecommended([]);
+      setReviews([]);
+      setCanReview(false);
 
       try {
         const res = await productApi.getBySlug(slug);
         if (cancelled) return;
-        setProduct(res.data.data);
+        const productData = res.data.data;
+        setProduct(productData);
+        setReviews(productData.reviews || []);
+        await loadReviews(productData.id);
+
+        if (isAuthenticated) {
+          try {
+            const eligibilityRes = await reviewApi.getEligibility(productData.id);
+            if (!cancelled) {
+              setCanReview(Boolean(eligibilityRes.data.data?.can_review));
+            }
+          } catch {
+            if (!cancelled) setCanReview(false);
+          }
+        }
 
         try {
           const recRes = await productApi.getRecommended(slug);
@@ -55,7 +89,24 @@ function ProductDetail() {
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, isAuthenticated]);
+
+  const handleSubmitReview = async (payload) => {
+    if (!product) return;
+    setReviewLoading(true);
+    try {
+      await reviewApi.create(product.id, payload);
+      showToast("Review submitted successfully.", "success");
+      setCanReview(false);
+      await loadReviews(product.id);
+      const refreshed = await productApi.getBySlug(slug);
+      setProduct(refreshed.data.data);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Unable to submit review.", "error");
+    } finally {
+      setReviewLoading(false);
+    }
+  };
 
   if (loading) return <Loader fullPage message="Loading product..." />;
 
@@ -133,7 +184,15 @@ function ProductDetail() {
 
       <section className={styles.section}>
         <h2 className={styles.sectionTitle}>Customer Reviews</h2>
-        <ReviewList reviews={product.reviews} />
+        {isAuthenticated && canReview && (
+          <ReviewForm onSubmit={handleSubmitReview} loading={reviewLoading} />
+        )}
+        {isAuthenticated && !canReview && (
+          <p className={styles.reviewNote}>
+            Reviews are available only after your order has been delivered.
+          </p>
+        )}
+        <ReviewList reviews={reviews} />
       </section>
 
       {recommended.length > 0 && (

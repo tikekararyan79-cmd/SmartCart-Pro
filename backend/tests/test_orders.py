@@ -83,4 +83,5 @@ def test_invoice_placeholder(client, auth_headers, sample_product):
         headers=auth_headers,
     )
     assert response.status_code == 200
-    assert response.get_json()["data"]["available"] is False
+    assert response.get_json()["data"]["available"] is True
+    assert response.get_json()["data"]["invoice_number"] == order["order_number"]

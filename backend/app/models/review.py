@@ -21,6 +21,10 @@ class Review(db.Model):
     user = db.relationship("User", back_populates="reviews")
     product = db.relationship("Product", back_populates="reviews")
 
+    __table_args__ = (
+        db.UniqueConstraint("user_id", "product_id", name="uq_user_product_review"),
+    )
+
     def to_dict(self):
         return {
             "id": self.id,

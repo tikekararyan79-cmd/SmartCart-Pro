@@ -106,16 +106,11 @@ def cancel_order(user_id, order_id):
         ) from exc
 
 
-def get_invoice_placeholder(user_id, order_id):
-    order = Order.query.filter_by(id=order_id, user_id=user_id).first()
-    if not order:
-        raise CommerceServiceError("Order not found.", 404)
+from app.services.invoice_service import build_invoice
 
-    return {
-        "order_number": order.order_number,
-        "message": "Invoice download will be available in a future release.",
-        "available": False,
-    }
+
+def get_order_invoice(user_id, order_id):
+    return build_invoice(user_id, order_id)
 
 
 def buy_again(user_id, order_id):
