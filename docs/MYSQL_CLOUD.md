@@ -4,11 +4,13 @@ SmartCart Pro uses **MySQL 8** with SQLAlchemy + PyMySQL.
 
 ## Supported providers
 
-- Render MySQL (or external MySQL on Render)
-- PlanetScale (MySQL-compatible)
-- AWS RDS MySQL
-- DigitalOcean Managed MySQL
-- Any MySQL 8 host reachable from Render
+Render does **not** offer a native managed MySQL database. Use an **external MySQL 8** host reachable from Render:
+
+- **Aiven** (MySQL)
+- **DigitalOcean** Managed MySQL
+- **AWS RDS** MySQL
+- **PlanetScale** (MySQL-compatible)
+- Any other MySQL 8 host with a public or allowlisted endpoint
 
 ---
 
@@ -34,11 +36,14 @@ mysql+pymysql://USERNAME:PASSWORD@HOST:3306/smartcart_pro
 ### Examples
 
 ```bash
-# Render external MySQL
-mysql+pymysql://smartcart_user:SecretPass123@dpg-xxxxx-a.oregon-postgres.render.com:3306/smartcart_pro
+# DigitalOcean Managed MySQL
+mysql+pymysql://doadmin:SecretPass123@db-mysql-nyc3-12345.db.ondigitalocean.com:25060/smartcart_pro
 
-# AWS RDS
+# AWS RDS MySQL
 mysql+pymysql://admin:MyPass@smartcart.xxxxx.ap-south-1.rds.amazonaws.com:3306/smartcart_pro
+
+# Aiven MySQL
+mysql+pymysql://avnadmin:SecretPass123@mysql-xxxxx-aiven.io:12345/smartcart_pro
 ```
 
 Set this as `DATABASE_URL` in Render environment variables.

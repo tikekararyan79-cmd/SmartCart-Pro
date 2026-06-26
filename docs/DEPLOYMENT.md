@@ -2,6 +2,8 @@
 
 Production deployment uses **Render** (backend) and **Vercel** (frontend) with a cloud MySQL database.
 
+**→ For step-by-step live launch, start here: [LIVE_LAUNCH.md](LIVE_LAUNCH.md)**
+
 ## Architecture
 
 | Service | Platform | Purpose |

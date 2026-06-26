@@ -116,6 +116,8 @@ Templates:
 
 ## Production Deployment
 
+**Live launch runbook:** [docs/LIVE_LAUNCH.md](docs/LIVE_LAUNCH.md)
+
 | Service  | Platform | Docs |
 | -------- | -------- | ---- |
 | Backend  | Render   | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
