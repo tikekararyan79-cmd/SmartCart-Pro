@@ -5,9 +5,11 @@
   "description": "SmartCart Pro Capacitor Android wrapper",
   "scripts": {
     "build:web": "cd ../frontend && npm run build",
+    "build:web:prod": "cd ../frontend && npm run build",
     "sync": "npx cap sync",
     "open:android": "npx cap open android",
-    "build:android": "npm run build:web && npm run sync"
+    "build:android": "npm run build:web && npm run sync",
+    "build:android:prod": "npm run build:web:prod && npm run sync"
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",

@@ -14,6 +14,13 @@ ENV/
 .env
 .env.local
 .env.*.local
+backend/.env
+frontend/.env
+mobile/.env
+
+# Android signing
+*.keystore
+*.jks
 
 # Build outputs
 frontend/dist/

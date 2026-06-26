@@ -1,7 +1,7 @@
-"""Production WSGI entry point."""
+"""Production WSGI entry point for Render."""
 
 import os
 
 from app import create_app
 
-application = create_app(os.getenv("FLASK_ENV", "production"))
+application = create_app(os.getenv("FLASK_CONFIG") or os.getenv("FLASK_ENV", "production"))

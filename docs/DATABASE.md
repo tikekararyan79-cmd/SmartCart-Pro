@@ -96,6 +96,8 @@ flask db upgrade
 python -m seed.seed_data
 ```
 
+Current Alembic head: **`007_smart_features`** (Phase 9 — recommendations, search history, assistant logs).
+
 ## Seed Data (Phase 2)
 
 Indian e-commerce categories: Electronics, Fashion, Home & Kitchen, Beauty, Sports, Grocery

@@ -3,13 +3,17 @@
 from flask import Flask, jsonify, send_from_directory
 import os
 
-from app.config import config_by_name
+from app.config import config_by_name, get_config_name, validate_production_secrets
 from app.extensions import bcrypt, cors, db, jwt, migrate
 
 
-def create_app(config_name="development"):
+def create_app(config_name=None):
+    config_name = config_name or get_config_name()
     app = Flask(__name__)
     app.config.from_object(config_by_name[config_name])
+
+    if config_name == "production":
+        validate_production_secrets(app)
 
     db.init_app(app)
     migrate.init_app(app, db)
