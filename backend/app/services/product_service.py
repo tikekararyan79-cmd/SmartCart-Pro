@@ -122,17 +122,16 @@ def get_best_sellers(limit=12):
     return get_section_products("is_best_seller", limit)
 
 
+from app.services.recommendation_service import get_similar
+
+
 def get_recommended_products(slug=None, limit=8):
-    query = Product.query.filter(Product.is_active.is_(True))
     if slug:
-        current = Product.query.filter_by(slug=slug).first()
-        if current:
-            query = query.filter(
-                Product.category_id == current.category_id,
-                Product.id != current.id,
-            )
-    products = query.order_by(desc(Product.rating_avg)).limit(limit).all()
-    return [p.to_dict() for p in products]
+        return get_similar(slug, limit)
+    from app.services.recommendation_service import get_for_you
+
+    items = get_for_you(None, limit)
+    return [item["product"] if isinstance(item, dict) and "product" in item else item for item in items]
 
 
 def get_products_by_category_slug(slug, args):

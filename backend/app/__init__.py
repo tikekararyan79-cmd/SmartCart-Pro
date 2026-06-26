@@ -70,6 +70,8 @@ def create_app(config_name="development"):
     from app.routes.search_routes import search_bp
     from app.routes.contact_routes import contact_bp
     from app.routes.admin_routes import admin_bp
+    from app.routes.recommendation_routes import recommendation_bp
+    from app.routes.assistant_routes import assistant_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/v1/auth")
     app.register_blueprint(product_bp, url_prefix="/api/v1/products")
@@ -84,6 +86,8 @@ def create_app(config_name="development"):
     app.register_blueprint(search_bp, url_prefix="/api/v1/search")
     app.register_blueprint(contact_bp, url_prefix="/api/v1/contact")
     app.register_blueprint(admin_bp, url_prefix="/api/v1/admin")
+    app.register_blueprint(recommendation_bp, url_prefix="/api/v1/recommendations")
+    app.register_blueprint(assistant_bp, url_prefix="/api/v1/assistant")
 
     upload_folder = app.config["UPLOAD_FOLDER"]
     os.makedirs(upload_folder, exist_ok=True)

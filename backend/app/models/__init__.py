@@ -14,6 +14,9 @@ from app.models.recently_viewed import RecentlyViewed
 from app.models.password_reset_token import PasswordResetToken
 from app.models.contact_inquiry import ContactInquiry
 from app.models.stock_adjustment import StockAdjustment
+from app.models.search_history import SearchHistory
+from app.models.popular_search import PopularSearch
+from app.models.assistant_log import AssistantLog
 
 __all__ = [
     "User",
@@ -32,4 +35,7 @@ __all__ = [
     "PasswordResetToken",
     "ContactInquiry",
     "StockAdjustment",
+    "SearchHistory",
+    "PopularSearch",
+    "AssistantLog",
 ]

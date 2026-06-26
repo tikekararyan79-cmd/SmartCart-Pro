@@ -15,6 +15,11 @@ from app.services.auth_service import (
     get_user_profile,
     update_user_profile,
 )
+from app.services.recently_viewed_service import (
+    list_recently_viewed,
+    sync_recently_viewed,
+    track_recently_viewed,
+)
 from app.services.commerce_errors import CommerceServiceError
 from app.utils.response_helpers import error_response, success_response
 
@@ -89,5 +94,44 @@ def delete_address_route(address_id):
 
 @user_bp.route("/recently-viewed", methods=["GET"])
 @jwt_required_custom
-def recently_viewed():
-    return success_response("Recently viewed — Phase 6", [])
+def recently_viewed_route():
+    try:
+        user_id = int(get_jwt_identity())
+        data = list_recently_viewed(user_id)
+        return success_response("Recently viewed fetched.", data)
+    except CommerceServiceError as err:
+        return error_response(err.message, status=err.status_code)
+
+
+@user_bp.route("/recently-viewed", methods=["POST"])
+@jwt_required_custom
+def track_recently_viewed_route():
+    try:
+        from app.models.product import Product
+
+        user_id = int(get_jwt_identity())
+        payload = request.get_json() or {}
+        product_id = payload.get("product_id")
+        if not product_id and payload.get("product_slug"):
+            product = Product.query.filter_by(
+                slug=payload["product_slug"], is_active=True
+            ).first()
+            if not product:
+                raise CommerceServiceError("Product not found.", 404)
+            product_id = product.id
+        data = track_recently_viewed(user_id, product_id)
+        return success_response("Recently viewed updated.", data)
+    except CommerceServiceError as err:
+        return error_response(err.message, status=err.status_code)
+
+
+@user_bp.route("/recently-viewed/sync", methods=["POST"])
+@jwt_required_custom
+def sync_recently_viewed_route():
+    try:
+        user_id = int(get_jwt_identity())
+        product_ids = (request.get_json() or {}).get("product_ids", [])
+        data = sync_recently_viewed(user_id, product_ids)
+        return success_response("Recently viewed synced.", data)
+    except CommerceServiceError as err:
+        return error_response(err.message, status=err.status_code)
