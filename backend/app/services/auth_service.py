@@ -74,6 +74,9 @@ def login_user(data):
     if not user or not user.check_password(payload["password"]):
         raise AuthServiceError("Invalid email or password.", 401)
 
+    if getattr(user, "is_blocked", False):
+        raise AuthServiceError("Your account has been blocked. Contact support.", 403)
+
     return build_auth_response(user)
 
 

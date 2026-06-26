@@ -14,6 +14,7 @@ class User(db.Model):
     name = db.Column(db.String(120), nullable=False)
     phone = db.Column(db.String(20), nullable=True)
     role = db.Column(db.String(20), default="customer", nullable=False)
+    is_blocked = db.Column(db.Boolean, default=False, nullable=False)
     created_at = db.Column(
         db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
@@ -45,5 +46,6 @@ class User(db.Model):
             "name": self.name,
             "phone": self.phone,
             "role": self.role,
+            "is_blocked": self.is_blocked,
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }

@@ -44,7 +44,7 @@ def _sync_product_rating(product_id):
             db.func.avg(Review.rating),
             db.func.count(Review.id),
         )
-        .filter(Review.product_id == product_id)
+        .filter(Review.product_id == product_id, Review.is_visible.is_(True))
         .first()
     )
 
@@ -62,9 +62,9 @@ def list_product_reviews(product_id, page=1, per_page=10):
     page = max(1, page)
     per_page = min(max(1, per_page), 20)
 
-    query = Review.query.filter_by(product_id=product_id).order_by(
-        Review.created_at.desc()
-    )
+    query = Review.query.filter_by(
+        product_id=product_id, is_visible=True
+    ).order_by(Review.created_at.desc())
     total = query.count()
     reviews = query.offset((page - 1) * per_page).limit(per_page).all()
 

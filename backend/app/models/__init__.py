@@ -13,6 +13,7 @@ from app.models.coupon import Coupon
 from app.models.recently_viewed import RecentlyViewed
 from app.models.password_reset_token import PasswordResetToken
 from app.models.contact_inquiry import ContactInquiry
+from app.models.stock_adjustment import StockAdjustment
 
 __all__ = [
     "User",
@@ -30,4 +31,5 @@ __all__ = [
     "RecentlyViewed",
     "PasswordResetToken",
     "ContactInquiry",
+    "StockAdjustment",
 ]

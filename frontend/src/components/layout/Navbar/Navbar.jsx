@@ -54,6 +54,12 @@ function Navbar() {
         >
           {isAuthenticated ? (
             <div className={styles.accountMenu}>
+              {user?.role === "admin" && (
+                <Link to="/admin" className={styles.navLink} onClick={closeMenu}>
+                  <span className={styles.navIcon} aria-hidden="true">⚙️</span>
+                  <span className={styles.navLabel}>Admin Panel</span>
+                </Link>
+              )}
               <Link to="/account" className={styles.navLink} onClick={closeMenu}>
                 <span className={styles.navIcon} aria-hidden="true">👤</span>
                 <span className={styles.navLabel}>{user?.name?.split(" ")[0] || "Account"}</span>

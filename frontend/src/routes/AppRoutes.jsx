@@ -29,6 +29,22 @@ import FAQ from "../pages/FAQ/FAQ.jsx";
 import About from "../pages/About/About.jsx";
 import PolicyPage from "../pages/Policies/PolicyPage.jsx";
 import ScrollToTop from "../components/common/ScrollToTop/ScrollToTop.jsx";
+import AdminRoute from "./AdminRoute.jsx";
+import AdminLayout from "../components/admin/AdminLayout/AdminLayout.jsx";
+import AdminDashboard from "../pages/admin/Dashboard/Dashboard.jsx";
+import ProductList from "../pages/admin/Products/ProductList.jsx";
+import ProductForm from "../pages/admin/Products/ProductForm.jsx";
+import Inventory from "../pages/admin/Inventory/Inventory.jsx";
+import CategoryList from "../pages/admin/Categories/CategoryList.jsx";
+import BrandList from "../pages/admin/Brands/BrandList.jsx";
+import AdminOrderList from "../pages/admin/Orders/OrderList.jsx";
+import AdminOrderDetail from "../pages/admin/Orders/OrderDetail.jsx";
+import CouponList from "../pages/admin/Coupons/CouponList.jsx";
+import UserList from "../pages/admin/Users/UserList.jsx";
+import UserDetail from "../pages/admin/Users/UserDetail.jsx";
+import ReviewList from "../pages/admin/Reviews/ReviewList.jsx";
+import ContactList from "../pages/admin/Contact/ContactList.jsx";
+import ContactDetail from "../pages/admin/Contact/ContactDetail.jsx";
 
 function AppRoutes() {
   return (
@@ -69,6 +85,26 @@ function AppRoutes() {
           <Route path="orders" element={<Orders />} />
           <Route path="wishlist" element={<Wishlist />} />
           <Route path="security" element={<Security />} />
+        </Route>
+      </Route>
+
+      <Route element={<AdminRoute />}>
+        <Route element={<AdminLayout />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/products" element={<ProductList />} />
+          <Route path="/admin/products/new" element={<ProductForm />} />
+          <Route path="/admin/products/:id/edit" element={<ProductForm />} />
+          <Route path="/admin/inventory" element={<Inventory />} />
+          <Route path="/admin/categories" element={<CategoryList />} />
+          <Route path="/admin/brands" element={<BrandList />} />
+          <Route path="/admin/orders" element={<AdminOrderList />} />
+          <Route path="/admin/orders/:id" element={<AdminOrderDetail />} />
+          <Route path="/admin/coupons" element={<CouponList />} />
+          <Route path="/admin/users" element={<UserList />} />
+          <Route path="/admin/users/:id" element={<UserDetail />} />
+          <Route path="/admin/reviews" element={<ReviewList />} />
+          <Route path="/admin/contact" element={<ContactList />} />
+          <Route path="/admin/contact/:id" element={<ContactDetail />} />
         </Route>
       </Route>
 

@@ -1,6 +1,7 @@
 """SmartCart Pro Flask application factory."""
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, send_from_directory
+import os
 
 from app.config import config_by_name
 from app.extensions import bcrypt, cors, db, jwt, migrate
@@ -68,6 +69,7 @@ def create_app(config_name="development"):
     from app.routes.user_routes import user_bp
     from app.routes.search_routes import search_bp
     from app.routes.contact_routes import contact_bp
+    from app.routes.admin_routes import admin_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/v1/auth")
     app.register_blueprint(product_bp, url_prefix="/api/v1/products")
@@ -81,6 +83,14 @@ def create_app(config_name="development"):
     app.register_blueprint(user_bp, url_prefix="/api/v1/users")
     app.register_blueprint(search_bp, url_prefix="/api/v1/search")
     app.register_blueprint(contact_bp, url_prefix="/api/v1/contact")
+    app.register_blueprint(admin_bp, url_prefix="/api/v1/admin")
+
+    upload_folder = app.config["UPLOAD_FOLDER"]
+    os.makedirs(upload_folder, exist_ok=True)
+
+    @app.route("/uploads/<path:filename>")
+    def uploaded_file(filename):
+        return send_from_directory(upload_folder, filename)
 
     @app.route("/api/v1/health")
     def health_check():

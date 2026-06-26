@@ -14,6 +14,7 @@ class Review(db.Model):
     rating = db.Column(db.Integer, nullable=False)
     title = db.Column(db.String(200), nullable=True)
     comment = db.Column(db.Text, nullable=True)
+    is_visible = db.Column(db.Boolean, default=True, nullable=False)
     created_at = db.Column(
         db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False
     )
@@ -31,6 +32,7 @@ class Review(db.Model):
             "rating": self.rating,
             "title": self.title,
             "comment": self.comment,
+            "is_visible": self.is_visible,
             "user_name": self.user.name if self.user else "Anonymous",
             "created_at": self.created_at.isoformat() if self.created_at else None,
         }
